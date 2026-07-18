@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectral-workbench"
+version = "0.1.0"
+description = "Local composer-facing spectral partial analysis workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Spectral Workbench contributors"}]
+dependencies = [
+  "numpy>=2.0,<3",
+  "scipy>=1.14,<2",
+  "PySide6>=6.8,<7",
+  "pyqtgraph>=0.13.7,<0.15",
+  "soundfile>=0.13,<1",
+  "sounddevice>=0.5,<1",
+  "av>=14,<17",
+  "mido>=1.3,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "pytest-qt>=4.4,<5",
+  "ruff>=0.9,<1",
+]
+build = ["pyinstaller>=6,<7"]
+
+[project.scripts]
+spectral-workbench = "spectral_workbench.app:main"
+spectral-workbench-cli = "spectral_workbench.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
